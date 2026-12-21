@@ -202,7 +202,7 @@
             <li>
               <p class="paper-title">Cardiorespiratory Patterns in Extremely Preterm Infants with Severe Brain Injury</p>
               <p class="authors"><span class="me">Jiaxing Qiu</span>, Lisa Letzkus, Katy N. Krahn, et al.</p>
-              <p class="meta">American Journal of Perinatology 2026 (Accepted) [<a href="https://doi.org/10.1055/a-3021-7025">paper</a>]</p>
+              <p class="meta">American Journal of Perinatology 2026 [<a href="https://doi.org/10.1055/a-3021-7025">paper</a>]</p>
             </li>
             <li>
               <p class="paper-title">The Extended Community of Diet Culture Around Eating Disorders: A Network Analysis of Reddit Forums</p>
@@ -271,6 +271,9 @@
             if (!isOpen) {
               btn.setAttribute('aria-expanded', 'true');
               target.hidden = false;
+              var circle = btn.querySelector('.roadmap-circle');
+              circle.style.backgroundImage = '';
+              circle.classList.remove('puppy-hover');
             }
           });
         });
@@ -305,19 +308,36 @@
           'winter/3EB36F45-24A5-4627-84B6-AB390444B825_1_105_c.jpeg',
           'winter/60E61022-B7D6-4FBA-9BA5-52F1F2F3B416_1_105_c.jpeg'
         ];
-        var portrait = document.querySelector('.portrait');
-        var originalSrc = portrait.src;
         var lastIdx = -1;
-        portrait.addEventListener('mouseenter', function () {
-          var idx;
-          do {
-            idx = Math.floor(Math.random() * dogPhotos.length);
-          } while (idx === lastIdx);
-          lastIdx = idx;
-          portrait.src = dogPhotos[idx];
+        dogPhotos.forEach(function (src) {
+          var preload = new Image();
+          preload.src = src;
         });
-        portrait.addEventListener('mouseleave', function () {
-          portrait.src = originalSrc;
+        document.querySelectorAll('.roadmap-node').forEach(function (btn) {
+          var circle = btn.querySelector('.roadmap-circle');
+          var hovering = false;
+          btn.addEventListener('mouseenter', function () {
+            hovering = true;
+            if (btn.getAttribute('aria-expanded') === 'true') { return; }
+            var idx;
+            do {
+              idx = Math.floor(Math.random() * dogPhotos.length);
+            } while (idx === lastIdx && dogPhotos.length > 1);
+            lastIdx = idx;
+            var src = dogPhotos[idx];
+            var img = new Image();
+            img.onload = function () {
+              if (!hovering || btn.getAttribute('aria-expanded') === 'true') { return; }
+              circle.style.backgroundImage = 'url(' + src + ')';
+              circle.classList.add('puppy-hover');
+            };
+            img.src = src;
+          });
+          btn.addEventListener('mouseleave', function () {
+            hovering = false;
+            circle.style.backgroundImage = '';
+            circle.classList.remove('puppy-hover');
+          });
         });
       })();
     </script>
