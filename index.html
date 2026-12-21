@@ -77,19 +77,39 @@
       <div>
         <nav class="roadmap" aria-label="Research directions">
           <button class="roadmap-node" data-target="papers-data" aria-expanded="false">
-            <span class="roadmap-circle"><strong>Changing Data</strong></span>
+            <span class="roadmap-card">
+              <span class="roadmap-card-inner">
+                <span class="roadmap-circle roadmap-front"><strong>Changing Data</strong></span>
+                <span class="roadmap-circle roadmap-back" aria-hidden="true"><strong>Changing Data</strong></span>
+              </span>
+            </span>
           </button>
           <span class="roadmap-dash" aria-hidden="true"></span>
           <button class="roadmap-node" data-target="papers-model" aria-expanded="false">
-            <span class="roadmap-circle"><strong>Changing Models</strong></span>
+            <span class="roadmap-card">
+              <span class="roadmap-card-inner">
+                <span class="roadmap-circle roadmap-front"><strong>Changing Models</strong></span>
+                <span class="roadmap-circle roadmap-back" aria-hidden="true"><strong>Changing Models</strong></span>
+              </span>
+            </span>
           </button>
           <span class="roadmap-dash" aria-hidden="true"></span>
           <button class="roadmap-node" data-target="papers-eval" aria-expanded="false">
-            <span class="roadmap-circle"><strong>Changing Evaluation</strong></span>
+            <span class="roadmap-card">
+              <span class="roadmap-card-inner">
+                <span class="roadmap-circle roadmap-front"><strong>Changing Evaluation</strong></span>
+                <span class="roadmap-circle roadmap-back" aria-hidden="true"><strong>Changing Evaluation</strong></span>
+              </span>
+            </span>
           </button>
           <span class="roadmap-dash" aria-hidden="true"></span>
           <button class="roadmap-node" data-target="papers-other" aria-expanded="false">
-            <span class="roadmap-circle">Research in Healthcare</span>
+            <span class="roadmap-card">
+              <span class="roadmap-card-inner">
+                <span class="roadmap-circle roadmap-front">Research in Healthcare</span>
+                <span class="roadmap-circle roadmap-back" aria-hidden="true">Research in Healthcare</span>
+              </span>
+            </span>
           </button>
         </nav>
 
@@ -271,9 +291,6 @@
             if (!isOpen) {
               btn.setAttribute('aria-expanded', 'true');
               target.hidden = false;
-              var circle = btn.querySelector('.roadmap-circle');
-              circle.style.backgroundImage = '';
-              circle.classList.remove('puppy-hover');
             }
           });
         });
@@ -313,30 +330,39 @@
           var preload = new Image();
           preload.src = src;
         });
+        function showPuppy(btn) {
+          if (btn.getAttribute('aria-expanded') === 'true') { return; }
+          var front = btn.querySelector('.roadmap-front');
+          var idx;
+          do {
+            idx = Math.floor(Math.random() * dogPhotos.length);
+          } while (idx === lastIdx && dogPhotos.length > 1);
+          lastIdx = idx;
+          var src = dogPhotos[idx];
+          var img = new Image();
+          img.onload = function () {
+            if (btn.dataset.hovering !== 'true' || btn.getAttribute('aria-expanded') === 'true') { return; }
+            front.style.backgroundImage = 'url(' + src + ')';
+            front.classList.add('puppy-hover');
+          };
+          img.src = src;
+        }
+
         document.querySelectorAll('.roadmap-node').forEach(function (btn) {
-          var circle = btn.querySelector('.roadmap-circle');
-          var hovering = false;
+          var front = btn.querySelector('.roadmap-front');
           btn.addEventListener('mouseenter', function () {
-            hovering = true;
-            if (btn.getAttribute('aria-expanded') === 'true') { return; }
-            var idx;
-            do {
-              idx = Math.floor(Math.random() * dogPhotos.length);
-            } while (idx === lastIdx && dogPhotos.length > 1);
-            lastIdx = idx;
-            var src = dogPhotos[idx];
-            var img = new Image();
-            img.onload = function () {
-              if (!hovering || btn.getAttribute('aria-expanded') === 'true') { return; }
-              circle.style.backgroundImage = 'url(' + src + ')';
-              circle.classList.add('puppy-hover');
-            };
-            img.src = src;
+            btn.dataset.hovering = 'true';
+            showPuppy(btn);
           });
           btn.addEventListener('mouseleave', function () {
-            hovering = false;
-            circle.style.backgroundImage = '';
-            circle.classList.remove('puppy-hover');
+            btn.dataset.hovering = 'false';
+            front.style.backgroundImage = '';
+            front.classList.remove('puppy-hover');
+          });
+          btn.addEventListener('click', function () {
+            if (btn.getAttribute('aria-expanded') === 'false' && btn.dataset.hovering === 'true') {
+              showPuppy(btn);
+            }
           });
         });
       })();
