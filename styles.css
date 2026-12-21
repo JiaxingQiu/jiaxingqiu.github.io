@@ -243,8 +243,8 @@ h3 {
 
 .roadmap-card {
   display: block;
-  width: 110px;
-  height: 110px;
+  width: 90px;
+  height: 90px;
   perspective: 800px;
 }
 
@@ -255,6 +255,10 @@ h3 {
   height: 100%;
   transform-style: preserve-3d;
   transition: transform 0.5s ease-in-out;
+}
+
+.roadmap-card-inner.no-flip {
+  transition: none;
 }
 
 .roadmap-node[aria-expanded="true"] .roadmap-card-inner {
@@ -270,7 +274,7 @@ h3 {
   height: 100%;
   border: 1.5px solid #111;
   border-radius: 50%;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 500;
   letter-spacing: -0.01em;
   color: #111;
@@ -383,12 +387,12 @@ h3 {
   }
 
   .roadmap-card {
-    width: 88px;
-    height: 88px;
+    width: 72px;
+    height: 72px;
   }
 
   .roadmap-circle {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
 
   .roadmap-dash {

@@ -276,6 +276,17 @@
         }
 
         var nodes = document.querySelectorAll('.roadmap-node');
+        function setExpanded(btn, expanded, animate) {
+          var inner = btn.querySelector('.roadmap-card-inner');
+          if (!animate) {
+            inner.classList.add('no-flip');
+          }
+          btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+          if (!animate) {
+            inner.offsetHeight;
+            inner.classList.remove('no-flip');
+          }
+        }
         nodes.forEach(function (btn) {
           btn.addEventListener('click', function () {
             var target = document.getElementById(btn.dataset.target);
@@ -283,13 +294,17 @@
 
             nodes.forEach(function (b) {
               var p = document.getElementById(b.dataset.target);
-              b.setAttribute('aria-expanded', 'false');
+              if (b !== btn) {
+                setExpanded(b, false, false);
+              }
               p.hidden = true;
               collapseMore(p);
             });
 
-            if (!isOpen) {
-              btn.setAttribute('aria-expanded', 'true');
+            if (isOpen) {
+              setExpanded(btn, false, false);
+            } else {
+              setExpanded(btn, true, true);
               target.hidden = false;
             }
           });
