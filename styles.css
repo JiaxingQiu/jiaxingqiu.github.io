@@ -153,7 +153,6 @@ h3 {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.95rem;
 }
 
 .news li + li {
@@ -181,7 +180,7 @@ h3 {
 
 .paper-title {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 1.0rem;
   font-weight: 700;
   line-height: 1.3;
   color: #111;
@@ -194,11 +193,11 @@ h3 {
 }
 
 .authors {
-  font-size: 0.88rem;
+  font-size: 0.93rem;
 }
 
 .meta {
-  font-size: 0.91rem;
+  font-size: 0.96rem;
 }
 
 .me {
